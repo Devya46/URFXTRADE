@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gold & Black · Premium CTA</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      .body-cta {
+        background: #ffffff; /* soft warm white */
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        /* min-height: 100vh; */
+        font-family: "Inter", "Segoe UI", Roboto, system-ui, sans-serif;
+        padding: 24px;
+      }
+
+      /* ----- CARD: gold & black theme, white background wrapper ----- */
+      .cta-wrapper {
+        max-width: 1200px;
+        width: 100%;
+        background: #251a00; /* pure white background */
+        border-radius: 32px;
+        box-shadow:
+          0 24px 64px rgba(0, 0, 0, 0.06),
+          0 8px 24px rgba(0, 0, 0, 0.03);
+        padding: 20px;
+        transition: box-shadow 0.3s ease;
+      }
+
+      .cta-wrapper:hover {
+        box-shadow: 0 32px 80px rgba(0, 0, 0, 0.08);
+      }
+
+      /* ----- CTA Section with background image (finance) ----- */
+      .cta-section {
+        width: 100%;
+        border-radius: 24px;
+        padding: 52px 64px;
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 40px;
+        min-height: 180px;
+
+        /* Background Image (premium finance abstract) */
+        background-image: url("https://images.unsplash.com/photo-1628348068343-c6a848d2b6dd?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8ZmluYW5jZXxlbnwwfHwwfHx8MA%3D%3D");
+        background-size: cover;
+        background-position: center 30%;
+        background-repeat: no-repeat;
+        background-color: #e8e0d6; /* fallback warm neutral */
+        border: 2px solid #513a00;
+      }
+
+      /* Overlay: gold & black gradient — premium, rich, high-contrast */
+      .cta-section::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(
+            circle at 15% 30%,
+            rgb(255 215 0 / 5%) 0%,
+            transparent 55%
+          ),
+          radial-gradient(
+            circle at 85% 70%,
+            rgb(255 215 0 / 0%) 0%,
+            transparent 45%
+          ),
+          linear-gradient(145deg, #0a0602c9 0%, #1f1306d4 50%, #0d0802cc 100%);
+        border-radius: 24px;
+        z-index: 1;
+        backdrop-filter: brightness(0.92) saturate(1.1);
+      }
+
+      /* Gold accent overlay (subtle shimmer) */
+      .cta-section::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(
+          ellipse at 50% 50%,
+          rgba(255, 215, 0, 0.06) 0%,
+          transparent 70%
+        );
+        border-radius: 24px;
+        z-index: 1;
+        pointer-events: none;
+      }
+
+      /* All content sits above overlays */
+      .cta-content,
+      .cta-button-wrapper {
+        position: relative;
+        z-index: 3;
+      }
+
+      /* Text content – gold & black palette */
+      .cta-content {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      .cta-title {
+        font-size: 40px;
+        font-weight: 700;
+        color: #f7e7b4; /* soft gold */
+        line-height: 1.15;
+        letter-spacing: -0.02em;
+        text-shadow:
+          0 4px 24px rgba(0, 0, 0, 0.8),
+          0 0 12px #b8860b44;
+      }
+
+      .cta-title .highlight {
+        color: goldenrod;
+        font-weight: 600;
+      }
+
+      .cta-sub {
+        font-size: 18px;
+        color: #e6d5b8; /* warm off-white/gold */
+        font-weight: 400;
+        text-shadow:
+          0 6px 24px rgba(0, 0, 0, 0.9),
+          0 0 16px #00000066;
+        max-width: 90%;
+        opacity: 0.95;
+        letter-spacing: 0.2px;
+      }
+
+      /* Button – gold gradient, black text, premium shine */
+      .cta-button {
+        background: linear-gradient(145deg, #f5d37c, #d4a33b);
+        color: #0a0500;
+        font-weight: 800;
+        font-size: 1.05rem;
+        padding: 18px 46px;
+        border: none;
+        border-radius: 60px;
+        cursor: pointer;
+        transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        box-shadow:
+          0 8px 32px rgba(0, 0, 0, 0.5),
+          0 0 0 1px #b8860b66 inset;
+        white-space: nowrap;
+        position: relative;
+        z-index: 3;
+        letter-spacing: 0.4px;
+        text-transform: uppercase;
+        font-weight: 700;
+      }
+
+      .cta-button:hover {
+        transform: translateY(-4px) scale(1.03);
+        box-shadow:
+          0 16px 48px rgba(0, 0, 0, 0.6),
+          0 0 0 2px #f5d37caa inset;
+        background: linear-gradient(145deg, #fadc8a, #dbaa3b);
+        color: #050301;
+      }
+
+      .cta-button:active {
+        transform: scale(0.96);
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.7);
+      }
+
+      /* ----- Responsive: stack on mobile ----- */
+      @media (max-width: 820px) {
+        .cta-section {
+          flex-direction: column;
+          text-align: center;
+          padding: 38px 28px;
+          gap: 24px;
+          min-height: 200px;
+        }
+
+        .cta-title {
+          font-size: 2.2rem;
+        }
+
+        .cta-sub {
+          font-size: 1rem;
+          max-width: 100%;
+        }
+
+        .cta-button {
+          width: 100%;
+          text-align: center;
+          padding: 16px 24px;
+          white-space: normal;
+          font-size: 1rem;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .cta-wrapper {
+          padding: 12px;
+          border-radius: 24px;
+        }
+        .cta-section {
+          padding: 26px 16px;
+          min-height: 170px;
+          border-radius: 18px;
+        }
+        .cta-title {
+          font-size: 1.6rem;
+        }
+        .cta-sub {
+          font-size: 0.9rem;
+        }
+        .cta-button {
+          padding: 14px 18px;
+          font-size: 0.9rem;
+        }
+      }
+
+      /* Fallback if image doesn't load */
+      .cta-section.fallback {
+        background-image: none !important;
+        background-color: #1f1306;
+      }
+
+      .cta-button-wrapper {
+        display: flex;
+        align-items: center;
+      }
+
+      /* Small premium detail: divider line (optional) */
+      .cta-section .gold-accent-line {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <section class="body-cta">
+      <div class="cta-wrapper">
+        <div
+          class="cta-section"
+          onerror="this.classList.add('fallback')"
+          style="
+            background-image: url(&quot;https://images.unsplash.com/photo-1628348068343-c6a848d2b6dd?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8ZmluYW5jZXxlbnwwfHwwfHx8MA%3D%3D&quot;);
+          "
+        >
+          <!-- Text Content -->
+          <div class="cta-content">
+            <h2 class="cta-title">
+              Ready to Improve Your <span class="highlight">Trading</span>?
+            </h2>
+            <p class="cta-sub">
+              Join thousands of traders receiving free Gold and Forex market
+              analysis every day.
+            </p>
+          </div>
+
+          <!-- Button -->
+          <div class="cta-button-wrapper">
+            <a href="#" style="text-decoration: none"
+              ><button class="cta-button">Get Free Signals</button></a
+            >
+          </div>
+        </div>
+      </div>
+    </section>
+  </body>
+</html>
