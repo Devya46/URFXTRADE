@@ -2,8 +2,16 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Gold & Black · Premium CTA</title>
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=5.0"
+    />
+    <title>Lirunex · Trade with the best</title>
+    <!-- Font Awesome 6 (free) -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    />
     <style>
       * {
         margin: 0;
@@ -11,267 +19,627 @@
         box-sizing: border-box;
       }
 
-      .body-cta {
-        background: #ffffff; /* soft warm white */
+      .body-broker {
+        background: white;
         display: flex;
         justify-content: center;
         align-items: center;
         /* min-height: 100vh; */
-        font-family: "Inter", "Segoe UI", Roboto, system-ui, sans-serif;
-        padding: 24px;
+        font-family:
+          "Inter",
+          system-ui,
+          -apple-system,
+          "Segoe UI",
+          Roboto,
+          sans-serif;
+        padding: 1.5rem;
       }
 
-      /* ----- CARD: gold & black theme, white background wrapper ----- */
-      .cta-wrapper {
-        max-width: 1200px;
+      /* main card – black & gold, centered, compact */
+      .premium-section {
+        max-width: 1100px;
         width: 100%;
-        background: #251a00; /* pure white background */
-        border-radius: 32px;
+        background: radial-gradient(ellipse at 50% 10%, #1f1808, #0a0800 85%);
+        padding: 2.2rem 2.8rem;
+        border-radius: 48px;
         box-shadow:
-          0 24px 64px rgba(0, 0, 0, 0.06),
-          0 8px 24px rgba(0, 0, 0, 0.03);
-        padding: 20px;
-        transition: box-shadow 0.3s ease;
-      }
-
-      .cta-wrapper:hover {
-        box-shadow: 0 32px 80px rgba(0, 0, 0, 0.08);
-      }
-
-      /* ----- CTA Section with background image (finance) ----- */
-      .cta-section {
-        width: 100%;
-        border-radius: 24px;
-        padding: 52px 64px;
+          0 40px 100px rgba(0, 0, 0, 0.6),
+          0 0 0 1px rgba(212, 168, 69, 0.1);
+        border: 1px solid rgba(212, 168, 69, 0.06);
         position: relative;
         overflow: hidden;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 40px;
-        min-height: 180px;
-
-        /* Background Image (premium finance abstract) */
-        background-image: url("https://images.unsplash.com/photo-1628348068343-c6a848d2b6dd?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8ZmluYW5jZXxlbnwwfHwwfHx8MA%3D%3D");
-        background-size: cover;
-        background-position: center 30%;
-        background-repeat: no-repeat;
-        background-color: #e8e0d6; /* fallback warm neutral */
-        border: 2px solid #513a00;
+        transition: box-shadow 0.3s;
       }
 
-      /* Overlay: gold & black gradient — premium, rich, high-contrast */
-      .cta-section::before {
+      .premium-section::before {
         content: "";
         position: absolute;
-        inset: 0;
-        background:
-          radial-gradient(
-            circle at 15% 30%,
-            rgb(255 215 0 / 5%) 0%,
-            transparent 55%
-          ),
-          radial-gradient(
-            circle at 85% 70%,
-            rgb(255 215 0 / 0%) 0%,
-            transparent 45%
-          ),
-          linear-gradient(145deg, #0a0602c9 0%, #1f1306d4 50%, #0d0802cc 100%);
-        border-radius: 24px;
-        z-index: 1;
-        backdrop-filter: brightness(0.92) saturate(1.1);
-      }
-
-      /* Gold accent overlay (subtle shimmer) */
-      .cta-section::after {
-        content: "";
-        position: absolute;
-        inset: 0;
+        top: -30%;
+        right: -10%;
+        width: 500px;
+        height: 500px;
         background: radial-gradient(
-          ellipse at 50% 50%,
-          rgba(255, 215, 0, 0.06) 0%,
+          circle,
+          rgba(212, 168, 69, 0.03) 0%,
           transparent 70%
         );
-        border-radius: 24px;
-        z-index: 1;
+        border-radius: 50%;
         pointer-events: none;
       }
 
-      /* All content sits above overlays */
-      .cta-content,
-      .cta-button-wrapper {
-        position: relative;
-        z-index: 3;
+      .gold-icon {
+        color: #eac16a;
+        filter: drop-shadow(0 0 12px rgba(212, 168, 69, 0.2));
       }
 
-      /* Text content – gold & black palette */
-      .cta-content {
-        flex: 1;
+      /* heading – compact, with requested text */
+      .section-heading {
+        text-align: center;
+        margin-bottom: 1.2rem;
+        position: relative;
+        z-index: 2;
+      }
+
+      .section-heading h2 {
+        font-size: clamp(1.4rem, 3.2vw, 2.2rem);
+        font-weight: 300;
+        color: #fcf8f0;
+        letter-spacing: -0.01em;
+        line-height: 1.2;
+        text-shadow: 0 4px 30px rgba(0, 0, 0, 0.8);
+      }
+
+      .section-heading h2 span {
+        font-weight: 700;
+        background: linear-gradient(
+          145deg,
+          #ffffff 7%,
+          #ffb100 45%,
+          #ffb506 100%
+        );
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        filter: drop-shadow(0 0 30px rgba(212, 168, 69, 0.15));
+      }
+
+      .section-heading .sub-headline {
+        max-width: 600px;
+        margin: 0.3rem auto 0;
+        color: rgba(255, 255, 255, 0.35);
+        font-size: clamp(0.8rem, 1.2vw, 1rem);
+        font-weight: 300;
+        letter-spacing: 0.2px;
+        line-height: 1.6;
+        text-shadow: 0 2px 16px rgba(0, 0, 0, 0.6);
+      }
+
+      .divider-gold {
+        width: 80px;
+        height: 2px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          #d4a845,
+          #f5d98e,
+          #d4a845,
+          transparent
+        );
+        margin: 0.6rem auto 1.6rem;
+        box-shadow: 0 0 30px rgba(212, 168, 69, 0.08);
+        position: relative;
+        z-index: 2;
+      }
+
+      /* grid: single broker card + cta card */
+      .broker-grid {
+        display: flex;
+        gap: 1.8rem;
+        align-items: stretch;
+        position: relative;
+        z-index: 2;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      /* left box: broker card – center aligned */
+      .broker-card-center {
+        flex: 2.2;
+        min-width: 280px;
+        background: rgba(0, 0, 0, 0.55);
+        backdrop-filter: blur(4px);
+        border-radius: 32px;
+        border: 0.5px solid rgba(212, 168, 69, 0.1);
+        padding: 1.8rem 1.6rem;
         display: flex;
         flex-direction: column;
-        gap: 6px;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+        transition: all 0.25s ease;
       }
 
-      .cta-title {
-        font-size: 40px;
+      .broker-card-center:hover {
+        border-color: rgba(212, 168, 69, 0.2);
+        background: rgba(0, 0, 0, 0.7);
+        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.7);
+      }
+
+      /* logo – big and prominent */
+      .broker-logo-wrapper {
+        margin-bottom: 12px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 100%;
+      }
+
+      .broker-logo {
+        max-width: 200px;
+        width: 100%;
+        height: auto;
+        filter: drop-shadow(0 0 20px rgba(212, 168, 69, 0.08));
+        transition: transform 0.3s ease;
+        display: block;
+      }
+
+      .broker-logo:hover {
+        transform: scale(1.02);
+      }
+
+      .broker-name-large {
+        font-size: 1.8rem;
         font-weight: 700;
-        color: #f7e7b4; /* soft gold */
-        line-height: 1.15;
-        letter-spacing: -0.02em;
-        text-shadow:
-          0 4px 24px rgba(0, 0, 0, 0.8),
-          0 0 12px #b8860b44;
+        color: #f5efe2;
+        letter-spacing: -0.3px;
+        margin-bottom: 12px;
+        text-shadow: 0 2px 20px rgba(0, 0, 0, 0.6);
       }
 
-      .cta-title .highlight {
-        color: goldenrod;
-        font-weight: 600;
+      /* inline row: regulated + partner code side by side */
+      .broker-meta-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 0.6rem 1.2rem;
+        margin-bottom: 1.6rem;
+        width: 100%;
       }
 
-      .cta-sub {
-        font-size: 18px;
-        color: #e6d5b8; /* warm off-white/gold */
-        font-weight: 400;
-        text-shadow:
-          0 6px 24px rgba(0, 0, 0, 0.9),
-          0 0 16px #00000066;
-        max-width: 90%;
-        opacity: 0.95;
-        letter-spacing: 0.2px;
-      }
-
-      /* Button – gold gradient, black text, premium shine */
-      .cta-button {
-        background: linear-gradient(145deg, #f5d37c, #d4a33b);
-        color: #0a0500;
-        font-weight: 800;
-        font-size: 1.05rem;
-        padding: 18px 46px;
-        border: none;
-        border-radius: 60px;
-        cursor: pointer;
-        transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-        box-shadow:
-          0 8px 32px rgba(0, 0, 0, 0.5),
-          0 0 0 1px #b8860b66 inset;
+      .broker-sub-text {
+        font-size: 0.7rem;
+        color: #d4b88c;
+        background: rgba(212, 168, 69, 0.06);
+        padding: 0.2rem 1rem;
+        border-radius: 40px;
+        border: 0.3px solid rgba(212, 168, 69, 0.08);
+        display: inline-flex;
+        align-items: center;
+        gap: 0.3rem;
+        letter-spacing: 0.3px;
         white-space: nowrap;
-        position: relative;
-        z-index: 3;
-        letter-spacing: 0.4px;
+      }
+
+      .partner-code-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.3rem;
+        background: rgba(212, 168, 69, 0.04);
+        padding: 0.2rem 1.2rem;
+        border-radius: 60px;
+        border: 0.5px solid rgba(212, 168, 69, 0.08);
+        color: rgba(212, 168, 69, 0.7);
+        font-size: 0.7rem;
+        font-weight: 500;
+        letter-spacing: 0.3px;
+        font-family: "SF Mono", "Inter", monospace;
+        white-space: nowrap;
+      }
+
+      .partner-code-badge i {
+        color: rgba(212, 168, 69, 0.2);
+        margin-right: 2px;
+      }
+
+      /* main CTA button – large, gold */
+      .btn-trade-now-large {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.8rem;
+        padding: 0.7rem 2.8rem;
+        background: rgba(212, 168, 69, 0.04);
+        border: 0.5px solid rgba(212, 168, 69, 0.2);
+        border-radius: 60px;
+        color: #ecd08a;
+        font-size: 1rem;
+        font-weight: 600;
+        letter-spacing: 0.6px;
         text-transform: uppercase;
-        font-weight: 700;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        box-shadow: 0 0 40px rgba(212, 168, 69, 0.02);
+        width: fit-content;
+        margin: 0 auto;
       }
 
-      .cta-button:hover {
-        transform: translateY(-4px) scale(1.03);
+      .btn-trade-now-large i {
+        font-size: 0.7rem;
+        transition: transform 0.3s ease;
+      }
+
+      .btn-trade-now-large:hover {
+        background: rgba(212, 168, 69, 0.14);
+        border-color: rgba(212, 168, 69, 0.4);
+        box-shadow: 0 0 60px rgba(212, 168, 69, 0.06);
+        transform: translateY(-3px);
+        color: #f5e2b5;
+      }
+
+      .btn-trade-now-large:hover i {
+        transform: translateX(6px);
+      }
+
+      /* right CTA card (telegram) – refined, compact */
+      .cta-side-card {
+        flex: 1.2;
+        min-width: 200px;
+        background: radial-gradient(circle at 70% 20%, #1f1808, #0a0700 95%);
+        border: 0.5px solid rgba(212, 168, 69, 0.1);
+        border-radius: 32px;
+        padding: 1.8rem 1.4rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        backdrop-filter: blur(2px);
+        transition: all 0.3s ease;
         box-shadow:
-          0 16px 48px rgba(0, 0, 0, 0.6),
-          0 0 0 2px #f5d37caa inset;
-        background: linear-gradient(145deg, #fadc8a, #dbaa3b);
-        color: #050301;
+          0 10px 40px rgba(0, 0, 0, 0.8),
+          inset 0 0 60px rgba(212, 168, 69, 0.01);
+        position: relative;
+        overflow: hidden;
       }
 
-      .cta-button:active {
-        transform: scale(0.96);
-        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.7);
+      .cta-side-card::before {
+        content: "";
+        position: absolute;
+        top: -50%;
+        right: -50%;
+        width: 200%;
+        height: 200%;
+        background: radial-gradient(
+          circle,
+          rgba(212, 168, 69, 0.02) 0%,
+          transparent 60%
+        );
+        pointer-events: none;
       }
 
-      /* ----- Responsive: stack on mobile ----- */
-      @media (max-width: 820px) {
-        .cta-section {
+      .cta-side-card:hover {
+        background: radial-gradient(circle at 70% 20%, #2d220c, #0f0b02 95%);
+        border-color: rgba(212, 168, 69, 0.2);
+        transform: translateY(-4px);
+        box-shadow:
+          0 24px 70px rgba(0, 0, 0, 0.9),
+          0 0 60px rgba(212, 168, 69, 0.04);
+      }
+
+      .cta-side-card .cta-badge {
+        font-size: 0.5rem;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        color: rgba(212, 168, 69, 0.3);
+        border-bottom: 0.5px solid rgba(212, 168, 69, 0.06);
+        padding-bottom: 0.6rem;
+        margin-bottom: 1rem;
+        width: 100%;
+        position: relative;
+        z-index: 2;
+      }
+
+      .cta-side-card h3 {
+        font-size: clamp(1.1rem, 2.2vw, 1.5rem);
+        font-weight: 400;
+        color: #f5efe2;
+        line-height: 1.3;
+        margin-bottom: 0.4rem;
+        text-shadow: 0 2px 16px rgba(0, 0, 0, 0.6);
+        position: relative;
+        z-index: 2;
+      }
+
+      .cta-side-card h3 span {
+        font-weight: 700;
+        background: linear-gradient(145deg, #f7eac6, #d4a845, #b58f32);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        filter: drop-shadow(0 0 30px rgba(212, 168, 69, 0.1));
+      }
+
+      .cta-side-card p {
+        color: rgba(255, 255, 255, 0.3);
+        font-size: 0.8rem;
+        font-weight: 300;
+        line-height: 1.5;
+        margin-bottom: 1.2rem;
+        text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+        position: relative;
+        z-index: 2;
+      }
+
+      .btn-telegram {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.8rem;
+        padding: 0.6rem 1.8rem;
+        background: rgb(204 154 0 / 4%);
+        border: 0.5px solid rgb(204 184 0 / 15%);
+        border-radius: 60px;
+        color: #f5f38a;
+        font-size: 0.75rem;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        width: fit-content;
+        margin: 0 auto;
+        box-shadow: 0 0 40px rgba(0, 136, 204, 0.02);
+        position: relative;
+        z-index: 2;
+      }
+
+      .btn-telegram i {
+        font-size: 0.9rem;
+        transition: transform 0.3s ease;
+      }
+
+      .btn-telegram:hover {
+        background: rgba(187, 204, 0, 0.12);
+        border-color: rgba(201, 204, 0, 0.3);
+        box-shadow: 0 0 60px rgba(194, 204, 0, 0.04);
+        transform: translateY(-2px);
+        color: #f5e8b0;
+      }
+
+      .btn-telegram:hover i {
+        transform: translateX(4px);
+      }
+
+      /* table footnote – full width, below both */
+      .table-footnote {
+        margin-top: 1.6rem;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 0.6rem;
+        font-size: 0.6rem;
+        color: rgba(255, 255, 255, 0.15);
+        letter-spacing: 0.2px;
+        border-top: 0.5px solid rgba(212, 168, 69, 0.05);
+        padding-top: 1rem;
+        width: 100%;
+      }
+
+      .disclaimer {
+        color: rgba(255, 255, 255, 0.12);
+        font-size: 10px;
+        max-width: 70%;
+        line-height: 1.5;
+      }
+
+      .disclaimer i {
+        color: rgba(212, 168, 69, 0.2);
+        margin-right: 4px;
+      }
+
+      .trust-badge {
+        color: rgba(212, 168, 69, 0.25);
+        font-size: 10px;
+        letter-spacing: 0.5px;
+      }
+
+      /* ===== RESPONSIVE ===== */
+      @media (max-width: 1024px) {
+        .body-broker {
+          padding: 1.5rem;
+        }
+        .premium-section {
+          padding: 2rem 1.8rem;
+          border-radius: 40px;
+        }
+        .broker-grid {
           flex-direction: column;
-          text-align: center;
-          padding: 38px 28px;
-          gap: 24px;
-          min-height: 200px;
+          align-items: center;
+          gap: 1.8rem;
         }
-
-        .cta-title {
-          font-size: 2.2rem;
+        .broker-card-center {
+          width: 100%;
         }
-
-        .cta-sub {
-          font-size: 1rem;
+        .cta-side-card {
+          width: 100%;
+        }
+        .disclaimer {
           max-width: 100%;
         }
+      }
 
-        .cta-button {
-          width: 100%;
+      @media (max-width: 768px) {
+        .body-broker {
+          padding: 0.8rem;
+        }
+        .premium-section {
+          padding: 1.5rem 1rem;
+          border-radius: 32px;
+        }
+        .section-heading h2 {
+          font-size: 1.5rem;
+        }
+        .section-heading .sub-headline {
+          font-size: 0.8rem;
+        }
+        .broker-logo {
+          max-width: 160px;
+        }
+        .broker-name-large {
+          font-size: 1.5rem;
+        }
+        .btn-trade-now-large {
+          font-size: 0.8rem;
+          padding: 0.6rem 2rem;
+        }
+        .cta-side-card {
+          padding: 1.5rem 1rem;
+        }
+        .table-footnote {
+          flex-direction: column;
+          align-items: center;
           text-align: center;
-          padding: 16px 24px;
-          white-space: normal;
-          font-size: 1rem;
+        }
+        .disclaimer {
+          max-width: 100%;
+        }
+        .broker-meta-row {
+          gap: 0.4rem 0.8rem;
         }
       }
 
       @media (max-width: 480px) {
-        .cta-wrapper {
-          padding: 12px;
+        .body-broker {
+          padding: 0.3rem;
+        }
+        .premium-section {
+          padding: 1rem 0.6rem;
           border-radius: 24px;
         }
-        .cta-section {
-          padding: 26px 16px;
-          min-height: 170px;
-          border-radius: 18px;
+        .broker-card-center {
+          padding: 1rem 0.8rem;
         }
-        .cta-title {
-          font-size: 1.6rem;
+        .broker-logo {
+          max-width: 130px;
         }
-        .cta-sub {
-          font-size: 0.9rem;
+        .broker-name-large {
+          font-size: 1.2rem;
         }
-        .cta-button {
-          padding: 14px 18px;
-          font-size: 0.9rem;
+        .partner-code-badge {
+          font-size: 0.6rem;
+          padding: 0.15rem 0.8rem;
         }
-      }
-
-      /* Fallback if image doesn't load */
-      .cta-section.fallback {
-        background-image: none !important;
-        background-color: #1f1306;
-      }
-
-      .cta-button-wrapper {
-        display: flex;
-        align-items: center;
-      }
-
-      /* Small premium detail: divider line (optional) */
-      .cta-section .gold-accent-line {
-        display: none;
+        .broker-sub-text {
+          font-size: 0.6rem;
+          padding: 0.15rem 0.8rem;
+        }
+        .btn-trade-now-large {
+          font-size: 0.7rem;
+          padding: 0.5rem 1.4rem;
+        }
+        .cta-side-card h3 {
+          font-size: 1.1rem;
+        }
+        .broker-meta-row {
+          gap: 0.3rem 0.6rem;
+        }
       }
     </style>
   </head>
   <body>
-    <section class="body-cta">
-      <div class="cta-wrapper">
-        <div
-          class="cta-section"
-          onerror="this.classList.add('fallback')"
-          style="
-            background-image: url(&quot;https://images.unsplash.com/photo-1628348068343-c6a848d2b6dd?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8ZmluYW5jZXxlbnwwfHwwfHx8MA%3D%3D&quot;);
-          "
-        >
-          <!-- Text Content -->
-          <div class="cta-content">
-            <h2 class="cta-title">
-              Ready to Improve Your <span class="highlight">Trading</span>?
-            </h2>
-            <p class="cta-sub">
-              Join thousands of traders receiving free Gold and Forex market
-              analysis every day.
+    <div class="body-broker">
+      <section class="body-signal" style="display: contents">
+        <div class="premium-section">
+          <!-- heading – updated to "Trade with Our Recommended Brokers" -->
+          <div class="section-heading">
+            <h2>Trade with Our <span>Recommended Brokers</span></h2>
+            <p class="sub-headline">
+              Premium execution, tight spreads &amp; trusted by thousands.
             </p>
           </div>
+          <div class="divider-gold"></div>
 
-          <!-- Button -->
-          <div class="cta-button-wrapper">
-            <a href="#" style="text-decoration: none"
-              ><button class="cta-button">Get Free Signals</button></a
-            >
+          <div class="broker-grid">
+            <!-- LEFT – single broker card (center aligned) -->
+            <div class="broker-card-center">
+              <!-- logo (big) -->
+              <div class="broker-logo-wrapper">
+                <img
+                  class="broker-logo"
+                  src="https://lirunex.me/media/2025/05/retina_mobile_logo.png"
+                  alt="Lirunex logo"
+                />
+              </div>
+              <!-- name -->
+              <div class="broker-name-large">Lirunex</div>
+
+              <!-- meta row: regulated + partner code side by side -->
+              <div class="broker-meta-row">
+                <span class="broker-sub-text">
+                  <i
+                    class="fas fa-circle-check gold-icon"
+                    style="font-size: 0.5rem"
+                  ></i>
+                  regulated · secure
+                </span>
+                <span class="partner-code-badge">
+                  <i class="fas fa-tag"></i> LIR-PARTNER
+                </span>
+              </div>
+
+              <!-- trade now button (only link) -->
+              <a
+                href="https://lirunex.me/en/"
+                target="_blank"
+                rel="noopener"
+                class="btn-trade-now-large"
+              >
+                Trade Now <i class="fas fa-external-link-alt"></i>
+              </a>
+            </div>
+
+            <!-- RIGHT – CTA telegram card -->
+            <div class="cta-side-card">
+              <div class="cta-badge">
+                <i
+                  class="fas fa-arrow-trend-up gold-icon"
+                  style="font-size: 0.6rem; margin-right: 6px"
+                ></i>
+                community
+              </div>
+              <h3>Join us on <span>Telegram</span></h3>
+              <p>Get free signals, market updates &amp; exclusive insights.</p>
+              <a
+                href="https://t.me/urfx_capitals_1"
+                target="_blank"
+                rel="noopener"
+                class="btn-telegram"
+              >
+                <i class="fab fa-telegram-plane"></i> Join Now
+              </a>
+            </div>
+          </div>
+
+          <!-- footnote (full width, below) -->
+          <div class="table-footnote">
+            <span class="disclaimer">
+              <i class="fas fa-triangle-exclamation"></i> Risk Warning: Trading
+              Forex and CFDs involves significant risk. Please understand the
+              risks before trading.
+            </span>
+            <span class="trust-badge">
+              <i
+                class="fas fa-circle-check gold-icon"
+                style="margin-right: 6px"
+              ></i>
+              Trusted Partner
+            </span>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </div>
   </body>
 </html>

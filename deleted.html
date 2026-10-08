@@ -1,0 +1,581 @@
+
+
+
+ <!-- ------our phylosophy----- -->
+    <!doctype html>
+    <html lang="en">
+      <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>What We Cover · Trading Philosophy</title>
+        <!-- Font Awesome 6 -->
+        <link
+          rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+        />
+        <style>
+          /* ---------- RESET & BASE ---------- */
+          * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+          }
+
+          .body-phylo {
+            font-family: "Inter", "Sora", sans-serif;
+            background: #ffffff;
+            color: #1a1a1a;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            /* min-height: 100vh; */
+            padding: 24px;
+          }
+
+          /* ---------- SPECIAL NAMED CONTAINER (unique) ---------- */
+          .trade-vessel {
+            max-width: 1250px;
+            width: 100%;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 44px;
+            /* box-shadow: 0 30px 60px -18px rgba(0, 0, 0, 0.14); */
+            padding: 44px 48px 54px;
+            transition: all 0.2s;
+          }
+
+          /* ---------- SECTION (no overlap) ---------- */
+          .cover-zone {
+            background: transparent;
+            padding: 0;
+            width: 100%;
+          }
+
+          /* ---------- HEADER (unique names) ---------- */
+          .header-block {
+            text-align: center;
+            margin-bottom: 48px;
+            opacity: 0;
+            animation: fadeUp 0.7s ease forwards;
+          }
+
+          .header-block .pill-tag {
+            display: inline-block;
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: #d4a017;
+            text-transform: uppercase;
+            letter-spacing: 2.8px;
+            background: rgba(212, 160, 23, 0.07);
+            padding: 6px 26px;
+            border-radius: 100px;
+            border: 1px solid rgba(212, 160, 23, 0.12);
+            margin-bottom: 14px;
+          }
+
+          .header-block h2 {
+            font-size: clamp(2.2rem, 4vw, 3.2rem);
+            font-weight: 700;
+            color: #1a1a1a;
+            letter-spacing: -0.02em;
+          }
+
+          .header-block h2 .gold-accent {
+            color: #d4a017;
+          }
+
+          /* ---------- INSTRUMENT GRID (unique) ---------- */
+          .instrument-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            margin-bottom: 58px;
+          }
+
+          .instrument-tile {
+            background: #fafafa;
+            border: 1px solid #eaeaea;
+            border-radius: 20px;
+            padding: 18px 12px;
+            text-align: center;
+            font-weight: 700;
+            font-size: 24px;
+            color: #1a1a1a;
+            transition: all 0.3s ease;
+            opacity: 0;
+            animation: fadeUp 0.6s ease forwards;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            letter-spacing: -0.01em;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+          }
+
+          /* logo images inside tiles */
+          .instrument-tile .tile-logo {
+            width: 54px;
+            height: 50px;
+            object-fit: contain;
+            filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.04));
+            transition: transform 0.2s;
+          }
+
+          .instrument-tile:hover .tile-logo {
+            transform: scale(1.08);
+          }
+
+          .instrument-tile i {
+            color: #d4a017;
+            font-size: 1.2rem;
+            width: 28px;
+            text-align: center;
+          }
+
+          .instrument-tile:hover {
+            border-color: #d4a017;
+            background: rgba(212, 160, 23, 0.04);
+            transform: translateY(-4px);
+            box-shadow: 0 14px 30px rgba(212, 160, 23, 0.07);
+          }
+
+          .instrument-tile:nth-child(1) {
+            animation-delay: 0.04s;
+          }
+          .instrument-tile:nth-child(2) {
+            animation-delay: 0.08s;
+          }
+          .instrument-tile:nth-child(3) {
+            animation-delay: 0.12s;
+          }
+          .instrument-tile:nth-child(4) {
+            animation-delay: 0.16s;
+          }
+          .instrument-tile:nth-child(5) {
+            animation-delay: 0.2s;
+          }
+          .instrument-tile:nth-child(6) {
+            animation-delay: 0.24s;
+          }
+          .instrument-tile:nth-child(7) {
+            animation-delay: 0.28s;
+          }
+
+          /* full-width for 7th item */
+          .instrument-tile.span-two {
+            grid-column: span 2;
+          }
+
+          /* ---------- PHILOSOPHY ROW (unique) ---------- */
+          .philosophy-panel {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 44px;
+            align-items: center;
+            margin-top: 18px;
+            border-top: 1px solid #ececec;
+            padding-top: 50px;
+          }
+
+          .philosophy-text {
+            opacity: 0;
+            animation: slideLeft 0.8s ease forwards;
+            animation-delay: 0.2s;
+          }
+
+          .philosophy-text .mini-badge {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #d4a017;
+            text-transform: uppercase;
+            letter-spacing: 2.2px;
+            background: rgba(212, 160, 23, 0.07);
+            padding: 4px 20px;
+            border-radius: 50px;
+            border: 1px solid rgba(212, 160, 23, 0.12);
+            margin-bottom: 14px;
+          }
+
+          .philosophy-text h3 {
+            font-size: 45px;
+            font-weight: 700;
+            color: #1a1a1a;
+            line-height: 1.2;
+            margin-bottom: 18px;
+          }
+
+          .philosophy-text h3 .gold-accent {
+            color: #d4a017;
+          }
+
+          .philosophy-text p {
+            color: #4a4a4a;
+            line-height: 1.8;
+            font-size: 1.1rem;
+            max-width: 90%;
+          }
+
+          /* ---------- 4 PHILOSOPHY BLOCKS (no "card" naming) ---------- */
+          .philosophy-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            opacity: 0;
+            animation: slideRight 0.8s ease forwards;
+            animation-delay: 0.35s;
+          }
+
+          .philosophy-block {
+            background: #fafafa;
+            border: 1px solid #eaeaea;
+            border-radius: 20px;
+            padding: 18px 28px;
+            text-align: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.01);
+          }
+
+          .philosophy-block:hover {
+            border-color: #d4a017;
+            transform: translateY(-5px);
+            box-shadow: 0 14px 34px rgba(212, 160, 23, 0.07);
+            background: #ffffff;
+          }
+
+          .philosophy-block .icon-ring {
+            width: 56px;
+            height: 56px;
+            background: rgba(212, 160, 23, 0.07);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 14px;
+            font-size: 24px;
+            color: #d4a017;
+            border: 1px solid rgba(212, 160, 23, 0.1);
+            transition: 0.3s;
+          }
+
+          .philosophy-block:hover .icon-ring {
+            background: #d4a017;
+            color: #000000;
+            border-color: #d4a017;
+            transform: scale(1.02);
+          }
+
+          .philosophy-block h4 {
+            font-size: 22px;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 6px;
+          }
+
+          .philosophy-block p {
+            font-size: 15px;
+            color: #5a5a5a;
+            line-height: 1.5;
+          }
+
+          /* ---------- ANIMATIONS (renamed) ---------- */
+          @keyframes fadeUp {
+            from {
+              opacity: 0;
+              transform: translateY(28px);
+            }
+            to {
+              opacity: 1;
+              transform: translateY(0);
+            }
+          }
+
+          @keyframes slideLeft {
+            from {
+              opacity: 0;
+              transform: translateX(-30px);
+            }
+            to {
+              opacity: 1;
+              transform: translateX(0);
+            }
+          }
+
+          @keyframes slideRight {
+            from {
+              opacity: 0;
+              transform: translateX(30px);
+            }
+            to {
+              opacity: 1;
+              transform: translateX(0);
+            }
+          }
+
+          /* ---------- RESPONSIVE (all class names updated) ---------- */
+          @media (max-width: 992px) {
+            .trade-vessel {
+              padding: 32px 30px 42px;
+            }
+            .instrument-grid {
+              grid-template-columns: repeat(4, 1fr);
+              gap: 14px;
+            }
+            .instrument-tile {
+              font-size: 0.92rem;
+              padding: 14px 10px;
+            }
+            .instrument-tile.span-two {
+              grid-column: span 2;
+            }
+            .philosophy-panel {
+              gap: 30px;
+            }
+            .philosophy-text p {
+              max-width: 100%;
+            }
+          }
+
+          @media (max-width: 768px) {
+            .trade-vessel {
+              padding: 26px 20px 34px;
+              border-radius: 32px;
+            }
+            .instrument-grid {
+              grid-template-columns: repeat(3, 1fr);
+              gap: 12px;
+            }
+            .instrument-tile.span-two {
+              grid-column: span 1;
+            }
+            .instrument-tile:nth-child(7) {
+              grid-column: span 3;
+            }
+
+            .philosophy-panel {
+              grid-template-columns: 1fr;
+              gap: 30px;
+              padding-top: 36px;
+            }
+            .philosophy-grid {
+              grid-template-columns: 1fr 1fr;
+              gap: 16px;
+            }
+            .philosophy-block {
+              padding: 20px 14px;
+            }
+            .philosophy-block .icon-ring {
+              width: 48px;
+              height: 48px;
+              font-size: 20px;
+            }
+            .instrument-tile .tile-logo {
+              width: 24px;
+              height: 24px;
+            }
+          }
+
+          @media (max-width: 520px) {
+            .trade-vessel {
+              padding: 18px 14px 26px;
+              border-radius: 26px;
+            }
+            .header-block {
+              margin-bottom: 34px;
+            }
+            .instrument-grid {
+              grid-template-columns: repeat(2, 1fr);
+              gap: 10px;
+              margin-bottom: 38px;
+            }
+            .instrument-tile {
+              font-size: 0.8rem;
+              padding: 12px 8px;
+              border-radius: 16px;
+              gap: 8px;
+            }
+            .instrument-tile i {
+              font-size: 1rem;
+              width: 22px;
+            }
+            .instrument-tile .tile-logo {
+              width: 20px;
+              height: 20px;
+            }
+            .instrument-tile:nth-child(7) {
+              grid-column: span 2;
+            }
+
+            .philosophy-grid {
+              grid-template-columns: 1fr;
+              gap: 14px;
+            }
+            .philosophy-text h3 {
+              font-size: 1.6rem;
+            }
+            .philosophy-text p {
+              font-size: 0.95rem;
+            }
+            .philosophy-block .icon-ring {
+              width: 44px;
+              height: 44px;
+              font-size: 18px;
+            }
+          }
+
+          @media (max-width: 380px) {
+            .instrument-tile {
+              font-size: 0.7rem;
+              padding: 10px 6px;
+            }
+            .instrument-tile i {
+              font-size: 0.85rem;
+              width: 18px;
+            }
+            .instrument-tile .tile-logo {
+              width: 18px;
+              height: 18px;
+            }
+            .philosophy-block h4 {
+              font-size: 0.9rem;
+            }
+            .philosophy-block p {
+              font-size: 0.78rem;
+            }
+          }
+        </style>
+      </head>
+      <body>
+        <section class="body-phylo">
+          <!-- ===== SPECIAL NAMED CONTAINER: "trade-vessel" ===== -->
+          <div class="trade-vessel">
+            <section class="cover-zone">
+              <!-- Header -->
+              <div class="header-block">
+                <div class="pill-tag">What We Cover</div>
+                <h2>
+                  Markets &amp; <span class="gold-accent">Instruments</span>
+                </h2>
+              </div>
+
+              <!-- Instrument Grid – 7 items with logo images -->
+              <div class="instrument-grid">
+                <!-- Gold -->
+                <div class="instrument-tile">
+                  <img
+                    class="tile-logo"
+                    src="https://cdn-icons-png.flaticon.com/128/14846/14846421.png"
+                    alt="gold"
+                  />
+                  Gold (XAU/USD)
+                </div>
+                <!-- EUR/USD -->
+                <div class="instrument-tile">
+                  <img
+                    class="tile-logo"
+                    src="https://cdn-icons-png.flaticon.com/128/9382/9382189.png"
+                    alt="eur"
+                  />
+                  EUR/USD
+                </div>
+                <!-- GBP/USD -->
+                <div class="instrument-tile">
+                  <img
+                    class="tile-logo"
+                    src="https://cdn-icons-png.flaticon.com/128/10593/10593703.png"
+                    alt="gbp"
+                  />
+                  GBP/USD
+                </div>
+                <!-- USD/JPY -->
+                <div class="instrument-tile">
+                  <img
+                    class="tile-logo"
+                    src="https://cdn-icons-png.flaticon.com/128/16858/16858953.png"
+                    alt="jpy"
+                  />
+                  USD/JPY
+                </div>
+                <!-- NASDAQ -->
+                <div class="instrument-tile">
+                  <img
+                    class="tile-logo"
+                    src="https://cdn-icons-png.flaticon.com/128/12140/12140325.png"
+                    alt="nasdaq"
+                  />
+                  NASDAQ
+                </div>
+                <!-- US30 -->
+                <div class="instrument-tile">
+                  <img
+                    class="tile-logo"
+                    src="https://cdn-icons-png.flaticon.com/128/9340/9340182.png"
+                    alt="us30"
+                  />
+                  US30
+                </div>
+                <!-- Major Forex Pairs (span-two) -->
+                <div class="instrument-tile span-two">
+                  <img
+                    class="tile-logo"
+                    src="https://cdn-icons-png.flaticon.com/128/7969/7969624.png"
+                    alt="forex"
+                  />
+                  Major Forex Pairs
+                </div>
+              </div>
+
+              <!-- Philosophy Panel -->
+              <div class="philosophy-panel">
+                <!-- Left text -->
+                <div class="philosophy-text">
+                  <div class="mini-badge">Our Trading Philosophy</div>
+                  <h3>
+                    Every Trade Starts with
+                    <span class="gold-accent">Analysis</span>
+                  </h3>
+                  <p>
+                    We believe successful trading is built on preparation,
+                    discipline, and consistency—not guesswork. Our mission is to
+                    provide traders with clear market insights that support
+                    better trading decisions while promoting responsible risk
+                    management.
+                  </p>
+                </div>
+
+                <!-- Right: 4 philosophy blocks (no "card") -->
+                <div class="philosophy-grid">
+                  <div class="philosophy-block">
+                    <div class="icon-ring">
+                      <i class="fa fa-cogs"></i>
+                    </div>
+                    <h4>Preparation</h4>
+                    <p>Thorough analysis before every trade</p>
+                  </div>
+                  <div class="philosophy-block">
+                    <div class="icon-ring">
+                      <i class="fa fa-object-group"></i>
+                    </div>
+                    <h4>Discipline</h4>
+                    <p>Stick to the plan, control emotions</p>
+                  </div>
+                  <div class="philosophy-block">
+                    <div class="icon-ring">
+                      <i class="fa fa-link"></i>
+                    </div>
+                    <h4>Consistency</h4>
+                    <p>Repeatable process, long-term focus</p>
+                  </div>
+                  <div class="philosophy-block">
+                    <div class="icon-ring"><i class="fas fa-shield"></i></div>
+                    <h4>Risk Management</h4>
+                    <p>Protect capital, trade responsibly</p>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+        </section>
+        <!-- end trade-vessel -->
+      </body>
+    </html>

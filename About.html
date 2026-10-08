@@ -1,0 +1,568 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Elite Trading Header · persistent underline</title>
+    <!-- Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Font Awesome 6 (free) -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <style>
+      /* ----- reset & base ----- */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Poppins", sans-serif;
+      }
+
+      body {
+        background: #ffffff;
+        margin: 0;
+        padding-top: 0;
+      }
+
+      /* ----- header (fixed, sticky, transition) ----- */
+      .site-header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        z-index: 999;
+        background: #050505;
+        border-bottom: 1px solid rgba(255, 180, 0, 0.15);
+        transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      }
+
+      /* --- rounded + slim header on scroll --- */
+      .site-header.is-scrolled {
+        background: rgba(5, 5, 5, 0.94);
+        backdrop-filter: blur(8px);
+        border-bottom: 1px solid rgba(255, 180, 0, 0.25);
+        box-shadow: 0 8px 28px rgba(0, 0, 0, 0.7);
+        border-radius: 0 0 32px 32px;
+        width: 94%;
+        left: 3%;
+        top: 10px;
+      }
+
+      .site-header.is-scrolled .navbar {
+        padding-top: 8px;
+        padding-bottom: 8px;
+      }
+
+      .site-header.is-scrolled .brand-logo img {
+        height: 62px;
+      }
+
+      .site-header.is-scrolled .nav-btn {
+        padding: 10px 22px;
+        font-size: 13px;
+      }
+
+      /* ----- navbar container ----- */
+      .navbar {
+        max-width: 1400px;
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0px 40px;
+        transition:
+          padding 0.3s ease,
+          gap 0.3s;
+      }
+
+      /* ----- logo (bigger than navbar) ----- */
+      .brand-logo {
+        display: flex;
+        align-items: center;
+        text-decoration: none;
+        flex-shrink: 0;
+      }
+
+      .brand-logo img {
+        height: 88px;
+        width: auto;
+        display: block;
+        transition: height 0.3s ease;
+      }
+
+      @media (min-width: 1200px) {
+        .brand-logo img {
+          height: 96px;
+        }
+      }
+
+      /* ----- navigation links ----- */
+      .nav-menu {
+        display: flex;
+        align-items: center;
+        gap: 42px;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+
+      .nav-menu li {
+        position: relative;
+      }
+
+      .nav-menu a {
+        color: #ffffff;
+        text-decoration: none;
+        font-size: 15px;
+        font-weight: 500;
+        letter-spacing: 0.4px;
+        transition: color 0.3s;
+        white-space: nowrap;
+      }
+
+      .nav-menu a:hover {
+        color: #f5c542;
+      }
+
+      /* active underline – persistent & elegant */
+      .nav-menu li::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: -12px;
+        width: 0;
+        height: 3px;
+        background: #d8a31c;
+        transition: width 0.35s ease;
+        border-radius: 50px;
+      }
+
+      /* default active state (will be overridden by JS) */
+      .nav-menu li.is-active::after {
+        width: 100%;
+      }
+
+      /* hover still works, but active persists */
+      .nav-menu li:hover::after {
+        width: 100%;
+      }
+
+      /* ----- CTA button ----- */
+      .cta-group {
+        display: flex;
+        align-items: center;
+        flex-shrink: 0;
+      }
+
+      .nav-btn {
+        padding: 15px 28px;
+        border: 2px solid #b98b12;
+        background: transparent;
+        color: #e8bc42;
+        font-weight: 600;
+        font-size: 14px;
+        letter-spacing: 0.5px;
+        text-decoration: none;
+        transition: 0.35s;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        border-radius: 4px;
+      }
+
+      .nav-btn:hover {
+        background: #c99b16;
+        color: #000;
+        border-color: #c99b16;
+      }
+
+      .nav-btn span {
+        font-size: 16px;
+      }
+
+      /* ----- hamburger (mobile) ----- */
+      .hamburger-trigger {
+        display: none;
+        flex-direction: column;
+        cursor: pointer;
+        gap: 5px;
+        background: transparent;
+        border: none;
+        padding: 6px 2px;
+      }
+
+      .hamburger-trigger span {
+        width: 28px;
+        height: 3px;
+        background: #d8a31c;
+        transition: 0.3s ease;
+        border-radius: 2px;
+        display: block;
+      }
+
+      .hamburger-trigger.is-active span:nth-child(1) {
+        transform: rotate(45deg) translateY(11px);
+      }
+      .hamburger-trigger.is-active span:nth-child(2) {
+        opacity: 0;
+      }
+      .hamburger-trigger.is-active span:nth-child(3) {
+        transform: rotate(-45deg) translateY(-11px);
+      }
+
+      /* ----- mobile social icons (hidden on desktop) ----- */
+      .social-mobile-wrap {
+        display: none;
+      }
+
+      /* ----- scroll lock ----- */
+      body.no-scroll {
+        overflow: hidden;
+      }
+
+      /* ==============================================
+         RESPONSIVE (≤ 992px)
+      ============================================== */
+      @media (max-width: 992px) {
+        .navbar {
+          padding: 12px 20px;
+        }
+
+        .brand-logo img {
+          height: 74px;
+        }
+
+        .nav-menu {
+          position: absolute;
+          top: 100%;
+          left: 0;
+          width: 100%;
+          background: #050505;
+          flex-direction: column;
+          align-items: center;
+          gap: 26px;
+          padding: 40px 24px 32px;
+          transform: translateY(-150%);
+          opacity: 0;
+          visibility: hidden;
+          transition: 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+          border-top: 1px solid rgba(255, 255, 255, 0.08);
+          box-shadow: 0 24px 40px rgba(0, 0, 0, 0.9);
+          max-height: 80vh;
+          overflow-y: auto;
+        }
+
+        .nav-menu.is-open {
+          transform: translateY(0);
+          opacity: 1;
+          visibility: visible;
+        }
+
+        .cta-group {
+          display: none;
+        }
+
+        .hamburger-trigger {
+          display: flex;
+        }
+
+        .social-mobile-wrap {
+          display: flex !important;
+          gap: 32px;
+          margin-top: 20px;
+          padding-top: 20px;
+          border-top: 1px solid rgba(255, 180, 0, 0.2);
+          width: 100%;
+          justify-content: center;
+        }
+
+        .social-mobile-wrap a {
+          color: #d8a31c;
+          font-size: 26px;
+          transition: 0.3s;
+          text-decoration: none;
+          display: inline-flex;
+        }
+
+        .social-mobile-wrap a:hover {
+          color: #f5c542;
+          transform: scale(1.1);
+        }
+
+        .site-header.is-scrolled {
+          border-radius: 0 0 20px 20px;
+          width: 96%;
+          left: 2%;
+          top: 6px;
+        }
+
+        .site-header.is-scrolled .brand-logo img {
+          height: 58px;
+        }
+
+        .site-header.is-scrolled .navbar {
+          padding-top: 6px;
+          padding-bottom: 6px;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .brand-logo img {
+          height: 64px;
+        }
+        .site-header.is-scrolled .brand-logo img {
+          height: 50px;
+        }
+        .navbar {
+          padding: 10px 16px;
+        }
+      }
+
+      @media (min-width: 993px) {
+        .social-mobile-wrap {
+          display: none !important;
+        }
+      }
+
+      /* small demo spacer – only for demonstration */
+      .page-spacer {
+        height: 120vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        color: #1a1a1a;
+        font-weight: 300;
+        padding-top: 140px;
+      }
+      .page-spacer h2 {
+        font-weight: 400;
+        letter-spacing: 1px;
+        color: #222;
+      }
+      .page-spacer p {
+        max-width: 500px;
+        text-align: center;
+        color: #555;
+        margin-top: 12px;
+      }
+      .page-spacer .mock-link {
+        color: #b98b12;
+        font-weight: 500;
+        text-decoration: underline;
+        cursor: default;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ====== HEADER with persistent underline ====== -->
+    <header class="site-header" id="mainHeader">
+      <div class="navbar">
+        <!-- logo -->
+        <a href="index.html" class="brand-logo">
+          <img src="Photos/urfx-1.png" alt="Trade Logo" />
+        </a>
+
+        <!-- navigation -->
+        <ul class="nav-menu" id="navMenu">
+          <!-- Each li has a data-page attribute that matches the pageMap in JS -->
+          <li data-page="home"><a href="index.html">HOME</a></li>
+          <li data-page="about"><a href="About.html">ABOUT</a></li>
+          <li data-page="services"><a href="#">SERVICES</a></li>
+          <li data-page="markets"><a href="#">MARKETS</a></li>
+          <li data-page="blog"><a href="#">BLOG</a></li>
+          <li data-page="contact"><a href="#">CONTACT</a></li>
+          <!-- social icons (mobile only) -->
+          <div class="social-mobile-wrap">
+            <a href="#" aria-label="Facebook"
+              ><i class="fab fa-facebook-f"></i
+            ></a>
+            <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+            <a href="#" aria-label="Instagram"
+              ><i class="fab fa-instagram"></i
+            ></a>
+          </div>
+        </ul>
+
+        <!-- CTA (desktop) -->
+        <div class="cta-group">
+          <a href="https://t.me/urfx_capitals_1" class="nav-btn">
+            <span>➜</span> GET FREE SIGNALS
+          </a>
+        </div>
+
+        <!-- hamburger -->
+        <button
+          class="hamburger-trigger"
+          id="hamburgerBtn"
+          aria-label="Toggle menu"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </header>
+
+    <!-- ====== demo content (just to show scrolling) ====== -->
+    <div class="page-spacer">
+      <h2>✦ Elite Trading ✦</h2>
+      <p>
+        <span class="mock-link">Current page underline</span> is automatically
+        detected.<br />
+        The active link changes based on which page you're on.
+      </p>
+      <p style="font-size: 14px; margin-top: 28px; color: #888">
+        <i class="fas fa-arrow-down" style="margin-right: 8px"></i> scroll down
+      </p>
+    </div>
+
+    <script>
+      (function () {
+        const header = document.getElementById("mainHeader");
+        const hamburger = document.getElementById("hamburgerBtn");
+        const navMenu = document.getElementById("navMenu");
+        const body = document.body;
+
+        // ---------- toggle menu + scroll lock ----------
+        function toggleMenu(forceState) {
+          const willOpen =
+            typeof forceState === "boolean"
+              ? forceState
+              : !hamburger.classList.contains("is-active");
+          hamburger.classList.toggle("is-active", willOpen);
+          navMenu.classList.toggle("is-open", willOpen);
+          body.classList.toggle("no-scroll", willOpen);
+        }
+
+        hamburger.addEventListener("click", function (e) {
+          e.stopPropagation();
+          toggleMenu();
+        });
+
+        document.querySelectorAll(".nav-menu a").forEach(function (link) {
+          link.addEventListener("click", function () {
+            if (navMenu.classList.contains("is-open")) {
+              toggleMenu(false);
+            }
+          });
+        });
+
+        document.addEventListener("click", function (e) {
+          if (
+            !header.contains(e.target) &&
+            navMenu.classList.contains("is-open")
+          ) {
+            toggleMenu(false);
+          }
+        });
+
+        window.addEventListener("resize", function () {
+          if (
+            window.innerWidth > 992 &&
+            navMenu.classList.contains("is-open")
+          ) {
+            toggleMenu(false);
+          }
+        });
+
+        // ---------- SCROLL: is-scrolled class ----------
+        let ticking = false;
+        window.addEventListener("scroll", function () {
+          if (!ticking) {
+            window.requestAnimationFrame(function () {
+              const scrollY =
+                window.pageYOffset || document.documentElement.scrollTop;
+              if (scrollY > 50) {
+                header.classList.add("is-scrolled");
+              } else {
+                header.classList.remove("is-scrolled");
+              }
+              ticking = false;
+            });
+            ticking = true;
+          }
+        });
+
+        if (window.pageYOffset > 50) {
+          header.classList.add("is-scrolled");
+        }
+        body.classList.remove("no-scroll");
+
+        // ---------- PERSISTENT ACTIVE LINK (underline follows page) ----------
+        // This is the key part - it detects which page you're on and highlights the right link
+
+        // Get the current page filename (e.g., "index.html", "About.html", "")
+        const currentPath = window.location.pathname;
+        const currentFile = currentPath.split("/").pop() || "index.html";
+
+        // Map filenames to page identifiers
+        const pageMap = {
+          "index.html": "home",
+          "": "home", // for root domain
+          "/": "home",
+          "About.html": "about",
+          "about.html": "about",
+          services: "services",
+          markets: "markets",
+          blog: "blog",
+          contact: "contact",
+        };
+
+        // Determine which page we're on
+        let currentPage =
+          pageMap[currentFile] || pageMap[currentPath] || "home";
+
+        // Special case: if path ends with /, it's home
+        if (currentPath === "/" || currentPath === "") {
+          currentPage = "home";
+        }
+
+        // Remove is-active from all li, then add to matching data-page
+        const navItems = document.querySelectorAll(".nav-menu li");
+        let foundMatch = false;
+
+        navItems.forEach((li) => {
+          li.classList.remove("is-active");
+          const page = li.getAttribute("data-page");
+          if (page === currentPage) {
+            li.classList.add("is-active");
+            foundMatch = true;
+          }
+        });
+
+        // If no match found (e.g., custom page), fallback to HOME
+        if (!foundMatch) {
+          const homeLi = document.querySelector(
+            '.nav-menu li[data-page="home"]',
+          );
+          if (homeLi) homeLi.classList.add("is-active");
+        }
+
+        // ---------- also handle click: update active state immediately ----------
+        document.querySelectorAll(".nav-menu li").forEach((li) => {
+          li.addEventListener("click", function (e) {
+            // Don't prevent default - let the navigation happen
+            // But update the active state for instant feedback
+            document
+              .querySelectorAll(".nav-menu li")
+              .forEach((l) => l.classList.remove("is-active"));
+            this.classList.add("is-active");
+          });
+        });
+
+        console.log(
+          "Current page detected:",
+          currentPage,
+          "File:",
+          currentFile,
+        );
+      })();
+    </script>
+  </body>
+</html>
